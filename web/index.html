@@ -93,13 +93,14 @@
     <div id="panel"><p class="aviso">Importa lecturas para ver el panel.</p></div>
   </section>
 </main>
-<footer>EcoPulso <span id="version">v{{VERSION}}</span> · commit <span id="commit">{{COMMIT}}</span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
+<footer>EcoPulso <span id="version">v{{VERSION}}</span><span id="commitBox"> · commit <span id="commit">{{COMMIT}}</span></span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
 <script type="module">
   import { importarCSV, compararSemana, espacios, configurarUmbral, diasSinDato, UMBRAL_POR_DEFECTO } from './core.js';
   const $ = (id) => document.getElementById(id);
   const umbrales = {}; const registro = []; let aceptadasActuales = [];
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
+  if ($('commit').textContent === 'local') $('commitBox').hidden = true; // en Azure no hay commit de GitHub Actions
   const botones = ['importar', 'ejemplo', 'errores', 'nuevo'];
   async function cargarArchivo(nombre) {
     botones.forEach((b) => { $(b).disabled = true; });
