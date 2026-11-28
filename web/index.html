@@ -29,7 +29,6 @@
 <body>
 <header>
   <h1>EcoPulso · Observatorio de consumo</h1>
-  <p>Datos simulados · importa lecturas, compara con la línea base y recibe alertas explicadas</p>
 </header>
 <main>
   <section>
@@ -56,7 +55,7 @@
     <div id="panel"><p style="font-size:14px">Importa lecturas para ver el panel.</p></div>
   </section>
 </main>
-<footer>EcoPulso <span id="version">v{{VERSION}}</span> · commit <span id="commit">{{COMMIT}}</span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
+<footer>EcoPulso <span id="version">v{{VERSION}}</span> </span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
 <script type="module">
   import { importarCSV, compararSemana, espacios, configurarUmbral, UMBRAL_POR_DEFECTO } from './core.js';
   const $ = (id) => document.getElementById(id);
