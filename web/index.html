@@ -5,67 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoPulso · Observatorio de consumo</title>
 <style>
-  :root { --verde:#14532D; --verde2:#1F7A4D; --fondo:#F4F7F4; --borde:#CFD8D2; --ambar:#B45309; --rojo:#B42318; }
+  :root { --verde:#14532D; --verde2:#1F7A4D; --verde3:#E7F3EC; --fondo:#F3F6F4; --borde:#D5DED8; --texto:#13231B; --suave:#4B5B52;
+          --ambar:#92400E; --ambar-fondo:#FEF3C7; --ambar-borde:#D97706; --rojo:#B42318; --gris:#475467; --gris-fondo:#EEF1F4; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--fondo); color:#13231B; }
-  header { background:var(--verde); color:#fff; padding:18px 24px; }
-  header h1 { margin:0; font-size:22px; } header p { margin:4px 0 0; opacity:.85; font-size:14px; }
-  main { max-width:1000px; margin:0 auto; padding:20px; display:grid; gap:16px; }
-  section { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:16px; }
-  h2 { margin:0 0 10px; font-size:17px; color:var(--verde); }
-  textarea { width:100%; min-height:160px; font-family: ui-monospace, Consolas, monospace; font-size:13px; border:1px solid var(--borde); border-radius:6px; padding:8px; }
-  button { background:var(--verde2); color:#fff; border:0; border-radius:6px; padding:9px 16px; font-size:14px; cursor:pointer; margin-right:8px; }
-  button.sec { background:#fff; color:var(--verde); border:1px solid var(--verde2); }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--fondo); color:var(--texto); line-height:1.45; }
+  header { background:linear-gradient(120deg, #0F3D22, var(--verde2)); color:#fff; }
+  .barra { max-width:1040px; margin:0 auto; padding:20px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .logo { width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.16); display:grid; place-items:center; font-size:22px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:.2px; } header p { margin:2px 0 0; opacity:.9; font-size:14px; }
+  .chip { margin-left:auto; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+  main { max-width:1040px; margin:0 auto; padding:22px 24px; display:grid; gap:18px; }
+  section { background:#fff; border:1px solid var(--borde); border-radius:14px; padding:20px 22px; box-shadow:0 1px 2px rgba(16,40,24,.05); }
+  h2 { margin:0 0 4px; font-size:18px; color:var(--verde); display:flex; align-items:center; gap:10px; }
+  .paso { width:26px; height:26px; border-radius:50%; background:var(--verde2); color:#fff; font-size:14px; display:inline-grid; place-items:center; }
+  .ayuda { margin:0 0 12px; font-size:14px; color:var(--suave); }
+  code { background:var(--verde3); padding:1px 5px; border-radius:4px; font-size:13px; }
+  textarea { width:100%; min-height:150px; font-family: ui-monospace, Consolas, monospace; font-size:13px; border:1px solid var(--borde); border-radius:10px; padding:10px; background:#FBFCFB; }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
+  button { background:var(--verde2); color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  button:hover { background:var(--verde); }
+  button.sec { background:#fff; color:var(--verde); border:1px solid var(--verde2); font-weight:500; }
+  button.sec:hover { background:var(--verde3); }
   button:disabled { opacity:.55; cursor:wait; }
-  button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #B45309; outline-offset:2px; }
-  .aviso { background:#EEF5F0; border-left:4px solid var(--verde2); padding:6px 10px; border-radius:4px; margin:4px 0; font-size:14px; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #B45309; outline-offset:2px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0; }
+  .kpi { border:1px solid var(--borde); border-radius:12px; padding:10px 14px; background:#FBFCFB; }
+  .kpi b { display:block; font-size:24px; color:var(--verde); } .kpi span { font-size:13px; color:var(--suave); }
+  .kpi.mal b { color:var(--rojo); } .kpi.atencion b { color:var(--ambar); }
+  .aviso { background:#EEF5F0; border-left:4px solid var(--verde2); padding:8px 12px; border-radius:6px; margin:6px 0; font-size:14px; }
+  .controles { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; padding:12px 14px; background:#F7FAF8; border:1px solid var(--borde); border-radius:10px; margin:10px 0 14px; font-size:14px; }
+  .controles label { display:flex; flex-direction:column; gap:4px; font-weight:600; color:var(--suave); font-size:13px; }
+  .controles select, .controles input { font-size:14px; padding:7px 8px; border:1px solid var(--borde); border-radius:8px; background:#fff; }
+  .tabla { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--borde); }
-  th { background:#EEF5F0; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--borde); vertical-align:top; }
+  th { background:var(--verde3); color:var(--verde); font-size:13px; }
+  tr.fila-alerta td { background:#FFFBEB; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
   .ok { color:var(--verde2); font-weight:600; } .err { color:var(--rojo); font-weight:600; }
-  .alerta { background:#FFF4E5; border-left:4px solid var(--ambar); padding:8px 10px; border-radius:4px; margin-top:4px; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; background:#E2F1E7; color:var(--verde); }
-  details { margin-top:8px; font-size:13px; } summary { cursor:pointer; color:var(--verde); font-weight:600; }
-  footer { text-align:center; font-size:12px; color:#4B5B52; padding:16px; }
+  .alerta { background:var(--ambar-fondo); border:1px solid #FCD34D; border-left:5px solid var(--ambar-borde); padding:8px 12px; border-radius:8px; margin-top:6px; color:#3B2405; }
+  .alerta strong { display:block; color:var(--ambar); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background:var(--verde3); color:var(--verde); }
+  .badge.alerta-b { background:var(--ambar-fondo); color:var(--ambar); border:1px solid var(--ambar-borde); }
+  .badge.neutro { background:var(--gris-fondo); color:var(--gris); }
+  details { margin-top:8px; font-size:13px; border:1px solid var(--borde); border-radius:8px; padding:6px 10px; }
+  summary { cursor:pointer; color:var(--verde); font-weight:600; }
+  #uRegistro { margin:0 0 10px; padding-left:20px; color:var(--suave); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  footer { text-align:center; font-size:12px; color:#4B5B52; padding:18px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>EcoPulso · Observatorio de consumo</h1>
+  <div class="barra">
+    <div class="logo" aria-hidden="true">⚡</div>
+    <div>
+      <h1>EcoPulso · Observatorio de consumo</h1>
+      <p>Importa lecturas, compara con la línea base y recibe alertas explicadas</p>
+    </div>
+    <span class="chip">Datos simulados</span>
+  </div>
 </header>
 <main>
   <section>
-    <h2>1. Importar lecturas (CSV)</h2>
-    <p style="margin-top:0;font-size:14px">Columnas: <code>espacio,fecha,tipo,valor,unidad</code> · fecha en formato AAAA-MM-DD · unidades: Wh, kWh, L, m3.</p>
+    <h2><span class="paso">1</span>Importar lecturas (CSV)</h2>
+    <p class="ayuda">Columnas: <code>espacio,fecha,tipo,valor,unidad</code> · fecha en formato AAAA-MM-DD · unidades: Wh, kWh, L, m3.</p>
     <textarea id="csv" aria-label="Contenido CSV"></textarea>
-    <p>
+    <div class="acciones">
       <button id="importar">Importar</button>
       <button class="sec" id="ejemplo">Cargar ejemplo válido</button>
       <button class="sec" id="errores">Cargar ejemplo con errores</button>
       <button class="sec" id="nuevo">Cargar laboratorio nuevo (incompleto)</button>
-    </p>
+    </div>
     <div id="resumen" role="status"></div>
   </section>
   <section>
-    <h2>2. Panel semanal y alertas</h2>
-    <p style="font-size:14px;margin-top:0">
+    <h2><span class="paso">2</span>Panel semanal y alertas</h2>
+    <p class="ayuda">Cada semana se compara con el promedio de sus 4 semanas anteriores. Puedes ajustar el umbral de alerta por espacio (5 % a 50 %).</p>
+    <div class="controles">
       <label>Espacio <select id="uEspacio"></select></label>
-      <label>Umbral (%) <input id="uValor" type="number" value="15" style="width:70px"></label>
-      <label>Autor <input id="uAutor" type="text" placeholder="Nombre" style="width:150px"></label>
+      <label>Umbral (%) <input id="uValor" type="number" value="15" style="width:90px"></label>
+      <label>Autor <input id="uAutor" type="text" placeholder="Nombre" style="width:170px"></label>
       <button class="sec" id="uGuardar">Guardar umbral</button>
       <span id="uMsg" role="status"></span>
-    </p>
+    </div>
     <ul id="uRegistro" style="font-size:13px"></ul>
-    <div id="panel"><p style="font-size:14px">Importa lecturas para ver el panel.</p></div>
+    <div id="panel"><p class="aviso">Importa lecturas para ver el panel.</p></div>
   </section>
 </main>
-<footer>EcoPulso <span id="version">v{{VERSION}}</span> </span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
+<footer>EcoPulso <span id="version">v{{VERSION}}</span><span id="commitBox"> · commit <span id="commit">{{COMMIT}}</span></span> · construido {{FECHA}} · Proyecto 5 · Modelado Ágil IS-505 · ULEAM</footer>
 <script type="module">
   import { importarCSV, compararSemana, espacios, configurarUmbral, diasSinDato, UMBRAL_POR_DEFECTO } from './core.js';
   const $ = (id) => document.getElementById(id);
   const umbrales = {}; const registro = []; let aceptadasActuales = [];
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
+  if ($('commit').textContent === 'local') $('commitBox').hidden = true; // en Azure no hay commit de GitHub Actions
   const botones = ['importar', 'ejemplo', 'errores', 'nuevo'];
   async function cargarArchivo(nombre) {
     botones.forEach((b) => { $(b).disabled = true; });
@@ -89,9 +124,14 @@
   $('importar').onclick = () => {
     try {
       const { aceptadas, rechazadas } = importarCSV($('csv').value);
-      let html = `<p><span class="ok">${aceptadas.length} lecturas aceptadas</span> · <span class="${rechazadas.length ? 'err' : 'ok'}">${rechazadas.length} rechazadas</span></p>`;
+      const nEsp = espacios(aceptadas).length;
+      let html = `<p class="sr-only"><span class="ok">${aceptadas.length} lecturas aceptadas</span> · <span class="${rechazadas.length ? 'err' : 'ok'}">${rechazadas.length} rechazadas</span></p>` +
+        `<div class="kpis"><div class="kpi"><b>${aceptadas.length}</b><span>lecturas aceptadas</span></div>` +
+        `<div class="kpi ${rechazadas.length ? 'mal' : ''}"><b>${rechazadas.length}</b><span>filas rechazadas</span></div>` +
+        `<div class="kpi"><b>${nEsp}</b><span>espacios</span></div>` +
+        `<div class="kpi" id="kpiAlertas"><b>—</b><span>alertas activas</span></div></div>`;
       if (rechazadas.length) {
-        html += '<table><tr><th>Fila</th><th>Motivo del rechazo</th></tr>' + rechazadas.map((r) => `<tr><td>${r.fila}</td><td class="err">${esc(r.motivo)}</td></tr>`).join('') + '</table>';
+        html += '<div class="tabla"><table><tr><th>Fila</th><th>Motivo del rechazo</th></tr>' + rechazadas.map((r) => `<tr><td>${r.fila}</td><td class="err">${esc(r.motivo)}</td></tr>`).join('') + '</table></div>';
       }
       for (const d of diasSinDato(aceptadas).filter((x) => x.faltantes.length)) {
         html += `<p class="aviso">${esc(d.espacio)}: ${d.faltantes.length} día(s) sin dato entre ${d.desde} y ${d.hasta} (${d.faltantes.join(', ')}). Se muestran como «sin dato», no como consumo cero.</p>`;
@@ -107,8 +147,11 @@
   };
   function pintarPanel() {
       const filas = espacios(aceptadasActuales).map((e) => compararSemana(aceptadasActuales, e, 'energia', umbrales[e] ?? UMBRAL_POR_DEFECTO));
-      $('panel').innerHTML = '<table><tr><th>Espacio</th><th>Semana</th><th>Consumo</th><th>Línea base (4 sem.)</th><th>Variación</th><th>Estado</th></tr>' +
-        filas.map((f) => `<tr><td>${esc(f.espacio)}</td><td>${f.semana ?? '—'}</td><td>${f.actual ?? '—'} ${f.unidad ?? ''}</td><td>${f.lineaBase ?? '—'}</td><td>${f.variacion !== undefined ? f.variacion + ' %' : '—'}</td><td><span class="badge">${esc(f.estado)}</span>${f.alerta ? `<div class="alerta">⚠ ${esc(f.alerta)}</div>` : ''}</td></tr>`).join('') + '</table>' + filas.map((f) => `<details><summary>${esc(f.espacio)} · detalle diario de la semana ${esc(f.semana ?? '')}</summary><table><tr><th>Fecha</th><th>Consumo</th><th>Estado</th></tr>${(f.detalleDiario ?? []).map((d) => `<tr><td>${esc(d.fecha)}</td><td>${d.valor === null ? '—' : `${d.valor} ${esc(d.unidad)}`}</td><td>${esc(d.estado)}</td></tr>`).join('')}</table></details>`).join('');
+      const clase = (f) => f.alerta ? 'alerta-b' : (f.estado === 'normal' ? '' : 'neutro');
+      $('panel').innerHTML = '<div class="tabla"><table><tr><th>Espacio</th><th>Semana</th><th>Consumo</th><th>Línea base (4 sem.)</th><th>Variación</th><th>Estado</th></tr>' +
+        filas.map((f) => `<tr class="${f.alerta ? 'fila-alerta' : ''}"><td><b>${esc(f.espacio)}</b></td><td class="num" style="white-space:nowrap">${f.semana ?? '—'}</td><td class="num">${f.actual ?? '—'} ${f.unidad ?? ''}</td><td class="num">${f.lineaBase ?? '—'}</td><td class="num">${f.variacion !== undefined ? f.variacion + ' %' : '—'}</td><td><span class="badge ${clase(f)}">${esc(f.estado)}</span>${f.alerta ? `<div class="alerta"><strong>⚠ Alerta en ${esc(f.espacio)}</strong>${esc(f.alerta)}</div>` : ''}</td></tr>`).join('') + '</table></div>' + filas.map((f) => `<details><summary>${esc(f.espacio)} · detalle diario de la semana ${esc(f.semana ?? '')}</summary><table><tr><th>Fecha</th><th>Consumo</th><th>Estado</th></tr>${(f.detalleDiario ?? []).map((d) => `<tr><td>${esc(d.fecha)}</td><td>${d.valor === null ? '—' : `${d.valor} ${esc(d.unidad)}`}</td><td>${esc(d.estado)}</td></tr>`).join('')}</table></details>`).join('');
+      const k = $('kpiAlertas');
+      if (k) { const n = filas.filter((f) => f.alerta).length; k.className = 'kpi' + (n ? ' atencion' : ''); k.querySelector('b').textContent = n; }
   }
   $('uGuardar').onclick = () => {
     try {
